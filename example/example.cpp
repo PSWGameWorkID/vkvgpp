@@ -122,7 +122,15 @@ int main() {
     dci.phy = phy;
     dci.deferredResolve = false;
     dci.threadAware = true;
+#if defined(VKVG_USE_FONTCONFIG)
+    dci.fontsDirectories = nullptr;
+#elif defined(__linux__)
     dci.fontsDirectories = "/usr/share/fonts/TTF";
+#elif defined(_MSC_VER)
+    dci.fontsDirectories = "C:\\Windows\\Fonts";
+#else
+#error "Your platform is not supported due to font restriction, but might be helped by using FontConfig"
+#endif
     vkvg::Device dev = vkvg::Device::Create(dci);
     vkvg::Surface sfc = vkvg::Surface::Create(dev, 1280, 720, dci.samples);
     vkvg::Context ctx = vkvg::Context::Create(sfc);
