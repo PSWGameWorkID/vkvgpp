@@ -1,0 +1,4 @@
+CompileFlags:
+    Remove: [-fdeps-format=*, -fmodule-mapper=*, -fmodules-ts, -mno-direct-extern-access]
+    Add: ["-std=c++26", "-DVULKAN_HPP_DISPATCH_LOADER_DYNAMIC=1", "-DVK_NO_PROTOTYPES"]
+    CompilationDatabase: .build/Debug

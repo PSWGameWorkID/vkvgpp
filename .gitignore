@@ -1,0 +1,10 @@
+.build/
+.install/
+/*.png
+*.so
+*.elf
+*.exe
+*.bin
+*.dll
+
+ignorebuildtool_*

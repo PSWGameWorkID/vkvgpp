@@ -1,0 +1,13 @@
+[
+	{
+		"adapter": "CodeLLDB",
+		"request": "launch",
+		"label": "Launch",
+		"args": [],
+		"program": ".build/Debug/vkvgpp_example",
+		"build": {
+			"command": "v",
+			"args": ["run", "build.vsh"],
+		},
+	},
+]
