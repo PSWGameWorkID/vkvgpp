@@ -19,8 +19,9 @@ include(FetchContent)
 FetchContent_Declare(
 	vkvgpp
 	GIT_REPOSITORY https://github.com/PSWGameWorkID/vkvgpp
-	GIT_TAG 00000000000000000000000000
+	GIT_TAG 6fab0a402ec22a974a968869baf0f9ba384c9121 # Dec 01, 2026
 )
+FetchContent_MakeAvailable(vkvgpp)
 # ...
 target_link_library(my_app PRIVATE vkvgpp) # transitively links to vgvk too
 ```
