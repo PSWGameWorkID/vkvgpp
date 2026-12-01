@@ -9,7 +9,9 @@ vkvg_status_t Pattern::Status() { return vkvg_pattern_status(_p); }
 Pattern Pattern::Reference() { return Pattern(vkvg_pattern_reference(_p)); }
 uint32_t Pattern::GetReferenceCount() { return vkvg_pattern_get_reference_count(_p); }
 
-Pattern Pattern::CreateForSurface(Surface surface) { return Pattern(vkvg_pattern_create_for_surface(surface._p)); }
+Pattern Pattern::CreateForSurface(const Surface &surface) {
+    return Pattern(vkvg_pattern_create_for_surface(surface._p));
+}
 Pattern Pattern::CreateLinear(float x0, float y0, float x1, float y1) {
     return Pattern(vkvg_pattern_create_linear(x0, y0, x1, y1));
 }

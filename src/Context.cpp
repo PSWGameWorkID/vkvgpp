@@ -6,7 +6,7 @@ using namespace vkvg;
 Context::Context(VkvgContext _p) : _p(_p) {}
 Context::~Context() { vkvg_destroy(_p); }
 
-Context Context::Create(Surface sfc) { return Context(vkvg_create(sfc._p)); }
+Context Context::Create(const Surface &sfc) { return Context(vkvg_create(sfc._p)); }
 
 vkvg_status_t Context::Status() const { return vkvg_status(_p); }
 std::string Context::StatusToString(vkvg_status_t s) { return vkvg_status_to_string(s); }
@@ -55,8 +55,10 @@ void Context::SetSourceColor(uint32_t c) { vkvg_set_source_color(_p, c); }
 // void Context::SetSourceColor(const std::string &name) { vkvg_set_source_color_name(_p, name.c_str()); }
 void Context::SetSourceColor(float r, float g, float b, float a) { vkvg_set_source_rgba(_p, r, g, b, a); }
 void Context::SetSourceColor(float r, float g, float b) { vkvg_set_source_rgb(_p, r, g, b); }
-void Context::SetSourceSurface(Surface surface, float x, float y) { vkvg_set_source_surface(_p, surface._p, x, y); }
-void Context::SetSource(Pattern pattern) { vkvg_set_source(_p, pattern._p); }
+void Context::SetSourceSurface(const Surface &surface, float x, float y) {
+    vkvg_set_source_surface(_p, surface._p, x, y);
+}
+void Context::SetSource(const Pattern &pattern) { vkvg_set_source(_p, pattern._p); }
 void Context::SetLineWidth(float width) { vkvg_set_line_width(_p, width); }
 void Context::SetMiterLimit(float limit) { vkvg_set_miter_limit(_p, limit); }
 float Context::GetMiterLimit() const { return vkvg_get_miter_limit(_p); }
@@ -101,11 +103,11 @@ void Context::LoadFontFromPath(const std::string &path, uint32_t size) {
 }
 void Context::SetFontSize(uint32_t size) { vkvg_set_font_size(_p, size); }
 void Context::SetTextDirection(vkvg_direction_t direction) { vkvg_set_text_direction(_p, direction); }
-void Context::SetFont(Font font) { vkvg_set_font(_p, font._p); }
+void Context::SetFont(const Font &font) { vkvg_set_font(_p, font._p); }
 Font Context::GetFont() const { return Font(vkvg_get_font(_p)); }
 void Context::ShowText(const std::string &utf8) { vkvg_show_text(_p, utf8.c_str()); }
 void Context::GetTextExtents(const std::string &utf8, TextExtents &extents) {
     vkvg_text_extents(_p, utf8.c_str(), &extents);
 }
 void Context::GetFontExtents(FontExtents &extents) { vkvg_font_extents(_p, &extents); }
-void Context::RenderText(Text txt) { vkvg_text_render(_p, txt._p); }
+void Context::RenderText(const Text &txt) { vkvg_text_render(_p, txt._p); }

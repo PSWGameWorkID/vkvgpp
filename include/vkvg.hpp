@@ -96,8 +96,8 @@ namespace vkvg {
       public:
         ~Font();
 
-        static Font Create(Surface surface, const std::string &query, float pt);
-        static Font Create(Surface surface, const std::string &path, int face_index, float pt);
+        static Font Create(const Surface &surface, const std::string &query, float pt);
+        static Font Create(const Surface &surface, const std::string &path, int face_index, float pt);
 
         void *GetFace();
         uint32_t GetReferenceCount() const;
@@ -119,8 +119,8 @@ namespace vkvg {
       public:
         ~Text();
 
-        static Text CreateText(Context ctx, const std::string &utf8);
-        static Text CreateText(Context ctx, const char *utf8, uint32_t length);
+        static Text CreateText(const Context &ctx, const std::string &utf8);
+        static Text CreateText(const Context &ctx, const char *utf8, uint32_t length);
 
         void GetExtent(TextExtents &extents) const;
         uint32_t GetGlyphCount();
@@ -144,7 +144,7 @@ namespace vkvg {
         Pattern Reference();
         uint32_t GetReferenceCount();
 
-        static Pattern CreateForSurface(Surface surface);
+        static Pattern CreateForSurface(const Surface &surface);
         static Pattern CreateLinear(float x0, float y0, float x1, float y1);
         vkvg_status_t EditLinear(float x0, float y0, float x1, float y1);
         vkvg_status_t GetLinearPoints(float &x0, float &y0, float &x1, float &y1) const;
@@ -175,7 +175,7 @@ namespace vkvg {
 
       public:
         ~Context();
-        static Context Create(Surface sfc);
+        static Context Create(const Surface &sfc);
 
         vkvg_status_t Status() const;
         static std::string StatusToString(vkvg_status_t);
@@ -210,8 +210,8 @@ namespace vkvg {
         // void SetSourceColor(const std::string &name);
         void SetSourceColor(float r, float g, float b, float a);
         void SetSourceColor(float r, float g, float b);
-        void SetSourceSurface(Surface surface, float x, float y);
-        void SetSource(Pattern pattern);
+        void SetSourceSurface(const Surface &surface, float x, float y);
+        void SetSource(const Pattern &pattern);
         void SetLineWidth(float width);
         void SetMiterLimit(float limit);
         float GetMiterLimit() const;
@@ -243,12 +243,12 @@ namespace vkvg {
         void LoadFontFromPath(const std::string &path, uint32_t size);
         void SetFontSize(uint32_t size);
         void SetTextDirection(vkvg_direction_t direction);
-        void SetFont(Font font);
+        void SetFont(const Font &font);
         Font GetFont() const;
         void ShowText(const std::string &utf8);
         void GetTextExtents(const std::string &utf8, TextExtents &extents);
         void GetFontExtents(FontExtents &extents);
-        void RenderText(Text txt);
+        void RenderText(const Text &txt);
     };
 
 } // namespace vkvg

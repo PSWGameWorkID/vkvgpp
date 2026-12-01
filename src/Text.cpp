@@ -6,10 +6,10 @@ using namespace vkvg;
 Text::Text(VkvgText _p) : _p(_p) {}
 Text::~Text() { vkvg_text_destroy(_p); }
 
-Text Text::CreateText(Context ctx, const std::string &utf8) {
+Text Text::CreateText(const Context &ctx, const std::string &utf8) {
     return Text(vkvg_text_create_with_length(ctx._p, utf8.c_str(), utf8.length()));
 }
-Text Text::CreateText(Context ctx, const char *utf8, uint32_t length) {
+Text Text::CreateText(const Context &ctx, const char *utf8, uint32_t length) {
     return Text(vkvg_text_create_with_length(ctx._p, utf8, length));
 }
 
