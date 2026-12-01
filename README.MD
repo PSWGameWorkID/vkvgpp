@@ -47,10 +47,10 @@ cmake --install .build --prefix .install
 
 ### Options
 
-> You can use all of vgvk's CMake options during build if you enable the
+> You can use all of vkvg's CMake options during build if you enable the
 > `VKVGPP_FETCH_VKVG_GIT`.
 
-- `VKVGPP_FETCH_VKVG_GIT` (boolean) - Fetch vgvk instead of using from system installed library,
+- `VKVGPP_FETCH_VKVG_GIT` (boolean) - Fetch vkvg separately instead of using system-installed vkvg library,
   Enabled by default
 - `VKVGPP_BUILD_EXAMPLES` (boolean) - Build example code, compiler must support C++20, disabled by default
 - `VKVGPP_FETCH_VKVG_GIT_TAG` (string) - Which vkvg repo tag to fetch, by default uses the commit that was
