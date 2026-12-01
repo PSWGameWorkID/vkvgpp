@@ -332,7 +332,8 @@ namespace vkvg {
         void SetOpacity(float opacity);
         /// Get drawing opacity
         float GetOpacity() const;
-        /// Set color to draw with, 0xRRGGBBAA
+        /// Set color to draw with, 0xAABBGGRR
+        /// You can also use CreateRgba macro
         void SetSourceColor(uint32_t c);
         /// Set color to draw with, using color name
         // void SetSourceColor(const std::string &name);
