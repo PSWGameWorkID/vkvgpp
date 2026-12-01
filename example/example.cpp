@@ -1,13 +1,9 @@
-#ifdef VK_NO_PROTOTYPES
-#undef VK_NO_PROTOTYPES
-#endif
-
 #include <cstdint>
 #include <format>
 #include <stdexcept>
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
-//
+// have to put comment here, clang-format likes to sort includes
 #include <vkvg.hpp>
 
 class VkThrow {
