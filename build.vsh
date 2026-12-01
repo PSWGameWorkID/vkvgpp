@@ -1,4 +1,4 @@
-#!/usr/bin/env -S v -raw-vsh-tmp-prefix "ignorebuildtool_crosslauncher_build_util" run
+#!/usr/bin/env -S v -raw-vsh-tmp-prefix "ignorebuildtool_vkvgpp_build_util" run
 
 import build
 
