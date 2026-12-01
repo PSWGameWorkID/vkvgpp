@@ -19,7 +19,7 @@ include(FetchContent)
 FetchContent_Declare(
 	vkvgpp
 	GIT_REPOSITORY https://github.com/PSWGameWorkID/vkvgpp
-	GIT_TAG 6fab0a402ec22a974a968869baf0f9ba384c9121 # Dec 01, 2026
+	GIT_TAG a3a22d002958417ef941e850e90fbe4ebd806ccf # Dec 01, 2026
 )
 FetchContent_MakeAvailable(vkvgpp)
 # ...
