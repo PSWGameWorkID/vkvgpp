@@ -1,12 +1,15 @@
 # vkvgpp
 
-Simple and quick C++ wrapper for [vkvg](https://jpbruyere.github.io/vkvg/).
+Simple and quick C++14 wrapper for [vkvg](https://jpbruyere.github.io/vkvg/).
 
 ## Dependencies
 
 - [vkvg](https://github.com/jpbruyere/vkvg) - Vulkan Vector Graphics - the library being wrapped
 - Vulkan library - used for the example
 - V compiler - optional, used only for build preseting
+
+> [!NOTE]
+> Does not include `vksvg`, might be in the future
 
 ## How to use
 
@@ -23,7 +26,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(vkvgpp)
 # ...
-target_link_library(my_app PRIVATE vkvgpp) # transitively links to vgvk too
+target_link_library(my_app PRIVATE vkvgpp) # transitively links to vkvg too
 ```
 
 > **Don't forget to replace the Git tag** to whichever commit you'd like to pin to,
@@ -39,7 +42,7 @@ cd vkvgpp
 cmake -S . -B .build -DCMAKE_BUILD_TYPE=MinSizeRel -GNinja
 cmake --build .build
 cmake --install .build --prefix .install
-# Your library is located in .install now
+# The built library located in the .install/ directory
 ```
 
 ### Options
@@ -47,9 +50,11 @@ cmake --install .build --prefix .install
 > You can use all of vgvk's CMake options during build if you enable the
 > `VKVGPP_FETCH_VKVG_GIT`.
 
-- `VKVGPP_FETCH_VKVG_GIT` - Fetch vgvk instead of using from system installed library,
+- `VKVGPP_FETCH_VKVG_GIT` (boolean) - Fetch vgvk instead of using from system installed library,
   Enabled by default
-- `VKVGPP_BUILD_EXAMPLES` - Build example code, compiler must support C++20, disabled by default
+- `VKVGPP_BUILD_EXAMPLES` (boolean) - Build example code, compiler must support C++20, disabled by default
+- `VKVGPP_FETCH_VKVG_GIT_TAG` (string) - Which vkvg repo tag to fetch, by default uses the commit that was
+  authored in Oct 26, 2026 of main branch (might be updated accordingly)
 
 ### Example
 
@@ -64,6 +69,11 @@ This project **does not use** any LLM to assist development in any way.
 ### LLM Training
 
 This project follows upstream vkvg's stance on LLM Training.
+
+## Contributing
+
+Issue reports are welcome, Pull Requests containing bugfixes when for this wrapper
+are welcome too.
 
 ## License
 
