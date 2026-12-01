@@ -13,6 +13,7 @@ namespace vkvg {
     struct Pattern;
     struct Text;
     struct Font;
+    struct Svg;
     typedef vkvg_device_create_info_t DeviceCreateInfo;
     typedef vkvg_text_extents_t TextExtents;
     typedef vkvg_font_extents_t FontExtents;
@@ -32,6 +33,7 @@ namespace vkvg {
         friend Pattern;
         friend Text;
         friend Font;
+        friend Svg;
 
       public:
         /// Decrease reference count of this object, only destroyed when
@@ -80,6 +82,7 @@ namespace vkvg {
         friend Pattern;
         friend Text;
         friend Font;
+        friend Svg;
 
       public:
         /// Decrease reference count of this object, only destroyed when
@@ -264,6 +267,7 @@ namespace vkvg {
         friend Pattern;
         friend Text;
         friend Font;
+        friend Svg;
 
       public:
         /// Decrease reference count of this object, only destroyed when

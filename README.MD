@@ -8,9 +8,6 @@ Simple and quick C++14 wrapper for [vkvg](https://jpbruyere.github.io/vkvg/).
 - Vulkan library - used for the example
 - V compiler - optional, used only for build preseting
 
-> [!NOTE]
-> Does not include `vkvg-svg`, might be in the future
-
 ## How to use
 
 ### Using FetchContent
