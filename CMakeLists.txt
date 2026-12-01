@@ -15,6 +15,7 @@ add_library(vkvgpp STATIC
 	src/Surface.cpp
 	src/Context.cpp
 )
+set_target_properties(vkvgpp PROPERTIES CMAKE_CXX_STANDARD 14)
 target_include_directories(vkvgpp PUBLIC include)
 
 install(TARGETS vkvgpp)
