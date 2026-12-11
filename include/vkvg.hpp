@@ -36,6 +36,10 @@ namespace vkvg {
         friend Svg;
 
       public:
+        /// Empty device
+        Device();
+        /// New reference
+        Device(const Device &o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Device();
@@ -85,6 +89,10 @@ namespace vkvg {
         friend Svg;
 
       public:
+        /// Invalid surface
+        Surface();
+        /// New reference
+        Surface(const Surface &o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Surface();
@@ -143,6 +151,10 @@ namespace vkvg {
         friend Text;
 
       public:
+        /// Invalid font
+        Font();
+        /// New reference
+        Font(const Font &o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Font();
@@ -179,7 +191,7 @@ namespace vkvg {
       public:
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
-        ~Text();
+        void Destroy();
 
         /// Encapsulate text for drawing
         static Text CreateText(const Context &ctx, const std::string &utf8);
@@ -210,6 +222,10 @@ namespace vkvg {
         friend Font;
 
       public:
+        /// Invalid pattern
+        Pattern();
+        /// New reference
+        Pattern(const Pattern &o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Pattern();
@@ -270,6 +286,10 @@ namespace vkvg {
         friend Svg;
 
       public:
+        /// Invalid context
+        Context();
+        /// New reference
+        Context(const Context &o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Context();

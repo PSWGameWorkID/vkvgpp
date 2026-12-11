@@ -1,8 +1,11 @@
+#include "vkvg.h"
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
+Device::Device() : _p(0) {}
 Device::Device(VkvgDevice _p) : _p(_p) {}
+Device::Device(const Device &o) : _p(vkvg_device_reference(o._p)) {};
 Device::~Device() { vkvg_device_destroy(_p); }
 
 Device Device::Create(DeviceCreateInfo &info) { return Device(vkvg_device_create(&info)); }

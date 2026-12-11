@@ -3,6 +3,9 @@
 
 using namespace vkvg;
 
+Pattern::Pattern() : _p(0) {}
+Pattern::Pattern(const Pattern &o) : _p(vkvg_pattern_reference(o._p)) {}
+
 Pattern::Pattern(VkvgPattern _p) : _p(_p) {}
 Pattern::~Pattern() { vkvg_pattern_destroy(_p); }
 vkvg_status_t Pattern::Status() { return vkvg_pattern_status(_p); }

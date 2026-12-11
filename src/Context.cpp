@@ -3,6 +3,8 @@
 
 using namespace vkvg;
 
+Context::Context() : _p(0) {}
+Context::Context(const Context &o) : _p(vkvg_reference(o._p)) {}
 Context::Context(VkvgContext _p) : _p(_p) {}
 Context::~Context() { vkvg_destroy(_p); }
 

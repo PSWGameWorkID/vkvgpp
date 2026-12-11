@@ -4,7 +4,7 @@
 using namespace vkvg;
 
 Text::Text(VkvgText _p) : _p(_p) {}
-Text::~Text() { vkvg_text_destroy(_p); }
+void Text::Destroy() { vkvg_text_destroy(_p); }
 
 Text Text::CreateText(const Context &ctx, const std::string &utf8) {
     return Text(vkvg_text_create_with_length(ctx._p, utf8.c_str(), utf8.length()));

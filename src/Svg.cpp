@@ -5,7 +5,7 @@ using namespace vkvg;
 
 Svg::Svg(VkvgSvg _p) : _p(_p) {}
 
-Svg::~Svg() { vkvg_svg_destroy(_p); }
+void Svg::Destroy() { vkvg_svg_destroy(_p); }
 
 Surface Svg::CreateSurface(const Device &device, uint32_t width, uint32_t height, const std::string &svg_file_path) {
     return Surface(vkvg_surface_create_from_svg(device._p, width, height, svg_file_path.c_str()));

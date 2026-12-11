@@ -3,6 +3,8 @@
 
 using namespace vkvg;
 
+Surface::Surface() : _p(0) {}
+Surface::Surface(const Surface &o) : _p(vkvg_surface_reference(o._p)) {}
 Surface::Surface(VkvgSurface _p) : _p(_p) {};
 Surface::~Surface() { vkvg_surface_destroy(_p); };
 

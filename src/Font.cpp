@@ -2,6 +2,8 @@
 
 using namespace vkvg;
 
+Font::Font() : _p(0) {}
+Font::Font(const Font &o) : _p(vkvg_font_reference(o._p)) {};
 Font::Font(VkvgFont f) : _p(f) {}
 Font::~Font() { vkvg_font_destroy(_p); }
 

@@ -17,7 +17,7 @@ namespace vkvg {
 
       public:
         /// Destroy the loaded SVG resource
-        ~Svg();
+        void Destroy();
         /// Create surface from SVG file path
         static Surface CreateSurface(const Device &device, uint32_t width, uint32_t height,
                                      const std::string &svg_file_path);
