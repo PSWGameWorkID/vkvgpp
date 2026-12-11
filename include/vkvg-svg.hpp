@@ -16,6 +16,7 @@ namespace vkvg {
         Svg(VkvgSvg _p);
 
       public:
+        Svg();
         /// Destroy the loaded SVG resource
         void Destroy();
         /// Create surface from SVG file path

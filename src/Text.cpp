@@ -1,10 +1,15 @@
-#include "vkvg.h"
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
+Text::Text() : _p(nullptr) {}
 Text::Text(VkvgText _p) : _p(_p) {}
-void Text::Destroy() { vkvg_text_destroy(_p); }
+
+void Text::Destroy() {
+    if (_p == nullptr)
+        return;
+    vkvg_text_destroy(_p);
+}
 
 Text Text::CreateText(const Context &ctx, const std::string &utf8) {
     return Text(vkvg_text_create_with_length(ctx._p, utf8.c_str(), utf8.length()));

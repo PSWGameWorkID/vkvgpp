@@ -1,12 +1,19 @@
-#include "vkvg.h"
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Surface::Surface() : _p(0) {}
-Surface::Surface(const Surface &o) : _p(vkvg_surface_reference(o._p)) {}
+Surface::Surface(const Surface &o) {
+    if (o._p == nullptr)
+        return;
+    _p = vkvg_surface_reference(o._p);
+}
 Surface::Surface(VkvgSurface _p) : _p(_p) {};
-Surface::~Surface() { vkvg_surface_destroy(_p); };
+Surface::~Surface() {
+    if (_p == nullptr)
+        return;
+    vkvg_surface_destroy(_p);
+};
 
 Surface Surface::Create(const Device &device, uint32_t w, uint32_t h) {
     return Surface(vkvg_surface_create(device._p, w, h));

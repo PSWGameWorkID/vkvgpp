@@ -1,12 +1,19 @@
-#include "vkvg.h"
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
-Context::Context() : _p(0) {}
-Context::Context(const Context &o) : _p(vkvg_reference(o._p)) {}
+Context::Context() : _p(nullptr) {}
+Context::Context(const Context &o) {
+    if (o._p == nullptr)
+        return;
+    _p = vkvg_reference(o._p);
+}
 Context::Context(VkvgContext _p) : _p(_p) {}
-Context::~Context() { vkvg_destroy(_p); }
+Context::~Context() {
+    if (_p == nullptr)
+        return;
+    vkvg_destroy(_p);
+}
 
 Context Context::Create(const Surface &sfc) { return Context(vkvg_create(sfc._p)); }
 

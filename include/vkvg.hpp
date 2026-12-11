@@ -189,6 +189,7 @@ namespace vkvg {
         friend Font;
 
       public:
+        Text();
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         void Destroy();

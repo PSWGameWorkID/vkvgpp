@@ -2,10 +2,18 @@
 
 using namespace vkvg;
 
-Font::Font() : _p(0) {}
-Font::Font(const Font &o) : _p(vkvg_font_reference(o._p)) {};
+Font::Font() : _p(nullptr) {}
+Font::Font(const Font &o) {
+    if (o._p == nullptr)
+        return;
+    _p = vkvg_font_reference(o._p);
+};
 Font::Font(VkvgFont f) : _p(f) {}
-Font::~Font() { vkvg_font_destroy(_p); }
+Font::~Font() {
+    if (_p == nullptr)
+        return;
+    vkvg_font_destroy(_p);
+}
 
 void *Font::GetFace() { return vkvg_font_get_face(_p); }
 uint32_t Font::GetReferenceCount() const { return vkvg_font_get_reference_count(_p); }
