@@ -1,12 +1,17 @@
+#include <utility>
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Pattern::Pattern() : _p(nullptr) {}
-Pattern::Pattern(const Pattern &o) {
-    if (o._p == nullptr)
-        return;
-    _p = vkvg_pattern_reference(o._p);
+Pattern::Pattern(Pattern &&o) : _p(std::exchange(o._p, nullptr)) {}
+Pattern &Pattern::operator=(Pattern &&o) {
+    if (this != &o) {
+        if (_p)
+            vkvg_pattern_destroy(_p);
+        _p = o._p;
+    }
+    return *this;
 }
 Pattern::Pattern(VkvgPattern _p) : _p(_p) {}
 Pattern::~Pattern() {

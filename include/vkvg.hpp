@@ -36,10 +36,11 @@ namespace vkvg {
         friend Svg;
 
       public:
-        /// Empty device
         Device();
-        /// New reference
-        Device(const Device &o);
+        Device(const Device &o) = delete;
+        Device &operator=(const Device &o) = delete;
+        Device(Device &&o);
+        Device &operator=(Device &&o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Device();
@@ -92,7 +93,10 @@ namespace vkvg {
         /// Invalid surface
         Surface();
         /// New reference
-        Surface(const Surface &o);
+        Surface(const Surface &o) = delete;
+        Surface &operator=(const Surface &o) = delete;
+        Surface(Surface &&o);
+        Surface &operator=(Surface &&o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Surface();
@@ -154,7 +158,10 @@ namespace vkvg {
         /// Invalid font
         Font();
         /// New reference
-        Font(const Font &o);
+        Font(const Font &o) = delete;
+        Font(Font &&o);
+        Font operator=(const Font &o) = delete;
+        Font &operator=(Font &&o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Font();
@@ -225,8 +232,10 @@ namespace vkvg {
       public:
         /// Invalid pattern
         Pattern();
-        /// New reference
         Pattern(const Pattern &o);
+        Pattern(Pattern &&o);
+        Pattern operator=(const Pattern &o);
+        Pattern &operator=(Pattern &&o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Pattern();
@@ -289,8 +298,10 @@ namespace vkvg {
       public:
         /// Invalid context
         Context();
-        /// New reference
         Context(const Context &o);
+        Context(Context &&o);
+        Context operator=(const Context &o);
+        Context &operator=(Context &&o);
         /// Decrease reference count of this object, only destroyed when
         /// refcount is <= 0
         ~Context();

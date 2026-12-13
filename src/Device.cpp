@@ -1,13 +1,19 @@
+#include <utility>
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Device::Device() : _p(nullptr) {}
-Device::Device(const Device &o) {
-    if (o._p == nullptr)
-        return;
-    _p = vkvg_device_reference(o._p);
-};
+
+Device::Device(Device &&o) : _p(std::exchange(o._p, nullptr)) {}
+Device &Device::operator=(Device &&o) {
+    if (this != &o) {
+        if (_p)
+            vkvg_device_destroy(_p);
+        _p = o._p;
+    }
+    return *this;
+}
 Device::Device(VkvgDevice _p) : _p(_p) {}
 Device::~Device() {
     if (_p == nullptr)

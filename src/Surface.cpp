@@ -1,12 +1,17 @@
+#include <utility>
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Surface::Surface() : _p(0) {}
-Surface::Surface(const Surface &o) {
-    if (o._p == nullptr)
-        return;
-    _p = vkvg_surface_reference(o._p);
+Surface::Surface(Surface &&o) : _p(std::exchange(o._p, nullptr)) {}
+Surface &Surface::operator=(Surface &&o) {
+    if (this != &o) {
+        if (_p)
+            vkvg_surface_destroy(_p);
+        _p = o._p;
+    }
+    return *this;
 }
 Surface::Surface(VkvgSurface _p) : _p(_p) {};
 Surface::~Surface() {

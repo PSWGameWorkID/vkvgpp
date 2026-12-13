@@ -1,13 +1,18 @@
+#include <utility>
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Font::Font() : _p(nullptr) {}
-Font::Font(const Font &o) {
-    if (o._p == nullptr)
-        return;
-    _p = vkvg_font_reference(o._p);
-};
+Font::Font(Font &&o) : _p(std::exchange(o._p, nullptr)) {}
+Font &Font::operator=(Font &&o) {
+    if (this != &o) {
+        if (_p)
+            vkvg_font_destroy(_p);
+        _p = o._p;
+    }
+    return *this;
+}
 Font::Font(VkvgFont f) : _p(f) {}
 Font::~Font() {
     if (_p == nullptr)

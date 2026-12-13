@@ -1,12 +1,18 @@
+#include "vkvg.h"
+#include <utility>
 #include <vkvg.hpp>
 
 using namespace vkvg;
 
 Context::Context() : _p(nullptr) {}
-Context::Context(const Context &o) {
-    if (o._p == nullptr)
-        return;
-    _p = vkvg_reference(o._p);
+Context::Context(Context &&o) : _p(std::exchange(o._p, nullptr)) {}
+Context &Context::operator=(Context &&o) {
+    if (this != &o) {
+        if (_p)
+            vkvg_destroy(_p);
+        _p = o._p;
+    }
+    return *this;
 }
 Context::Context(VkvgContext _p) : _p(_p) {}
 Context::~Context() {
